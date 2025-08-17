@@ -1,17 +1,14 @@
 import { ResumeImporter } from "../importer/ResumeImporter";
 
-/**
- * Фасад: єдина точка входу.
- */
 export class ResumePage {
   async init(jsonPath: string): Promise<void> {
     try {
       const rawData = await this.fetchData(jsonPath);
-      
+
       const importer = new ResumeImporter(rawData);
       importer.import();
     } catch (error) {
-      console.error('Помилка ініціалізації сторінки резюме:', error);
+      console.error("Помилка ініціалізації сторінки резюме:", error);
     }
   }
 
@@ -23,7 +20,7 @@ export class ResumePage {
       }
       return await response.json();
     } catch (error) {
-      console.error('Помилка завантаження JSON даних:', error);
+      console.error("Помилка завантаження JSON даних:", error);
       throw error;
     }
   }
